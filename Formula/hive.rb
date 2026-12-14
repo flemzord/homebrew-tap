@@ -3,28 +3,28 @@
 class Hive < Formula
   desc "CLI and local MCP server for Hive messaging"
   homepage "https://github.com/flemzord/hive"
-  version "0.5.0"
+  version "0.6.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
       url "https://github.com/flemzord/hive/releases/download/v#{version}/hive_#{version}_darwin_arm64.tar.gz"
-      sha256 "57abb6ea93188405cb23e44b9325cbb5f41f80ee332665c4648dbd94581af147"
+      sha256 "252a4e5c5e702b3fb0568576e7f8f9400474de9e167b9fb8a63c659819dee786"
     end
     on_intel do
       url "https://github.com/flemzord/hive/releases/download/v#{version}/hive_#{version}_darwin_amd64.tar.gz"
-      sha256 "9d0134c013fa05d92dcabb9c041f5dfa082ea7fdd670fd358b934ba9b3c55ff2"
+      sha256 "2a25fea8c8f26b3669be30ee81e10f6e81b327668615fffa926b6d3c49eef3e5"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/flemzord/hive/releases/download/v#{version}/hive_#{version}_linux_arm64.tar.gz"
-      sha256 "36e3d00bf6e7ee185e219836809a06da9fb6053228535393a54099eeb33ad04a"
+      sha256 "94774c7fa9886fe70e57faf917b274a8135eecdfcdaf74a4f4cf17b740e08aed"
     end
     on_intel do
       url "https://github.com/flemzord/hive/releases/download/v#{version}/hive_#{version}_linux_amd64.tar.gz"
-      sha256 "94f1138b8f8bce4e2fc505689d56ec59b698fc190013eea93370accc60d58a06"
+      sha256 "a29c93efc429dfc8b06a2c584fa996ad8abcb964fbe0d3bbb7ab28e23b92288e"
     end
   end
 
