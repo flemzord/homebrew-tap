@@ -1,61 +1,36 @@
 # frozen_string_literal: true
 
 class Hive < Formula
-  # GitHub CLI handles authentication and redirects for private release assets.
-  class PrivateRelease < AbstractFileDownloadStrategy
-    def fetch(timeout: nil)
-      DownloadLock.new(temporary_path).with_lock do
-        unless cached_location.exist?
-          temporary_path.dirname.mkpath
-          gh = which("gh", ORIGINAL_PATHS)
-          odie "Install GitHub CLI with brew install gh before installing Hive." unless gh
-
-          # Unattended installs may use Homebrew's GitHub authentication.
-          # Interactive installs use the user's existing gh login.
-          env = {}
-          token = Homebrew::EnvConfig.github_api_token
-          env["GH_TOKEN"] = token if token
-          system_command! gh, args: [
-            "release", "download", "v#{version}", "--repo", "flemzord/hive",
-            "--pattern", File.basename(url), "--output", temporary_path.to_s, "--clobber"
-          ], timeout: timeout, env: env, secrets: env.values
-          temporary_path.rename(cached_location)
-        end
-        create_symlink_to_cached_download(cached_location)
-      end
-    rescue ErrorDuringExecution
-      odie "Install GitHub CLI, run gh auth login, and check access with gh repo view flemzord/hive."
-    end
-  end
-
   desc "CLI and local MCP server for Hive messaging"
   homepage "https://github.com/flemzord/hive"
-  version "0.1.2"
+  version "0.2.0"
+  license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/flemzord/hive/releases/download/v#{version}/hive_#{version}_darwin_arm64.tar.gz", using: PrivateRelease
-      sha256 "e93b9db0a16a15fda01776e9719e6c5da9bb8d5132e34e9a1fc6ed8e2459c2c8"
+      url "https://github.com/flemzord/hive/releases/download/v#{version}/hive_#{version}_darwin_arm64.tar.gz"
+      sha256 "9b55749bad0e59b3f33b8b809392cd5339f4c073e1b9029b558c051d8b2b3676"
     end
     on_intel do
-      url "https://github.com/flemzord/hive/releases/download/v#{version}/hive_#{version}_darwin_amd64.tar.gz", using: PrivateRelease
-      sha256 "b1d143085109ea01446ad7e9fef20622d9c975f95442b7a0d0ef091b17bd6de0"
+      url "https://github.com/flemzord/hive/releases/download/v#{version}/hive_#{version}_darwin_amd64.tar.gz"
+      sha256 "beaf982d8bb69f639a7450eed03ecc154bd438e46c9e0d225cdcc6757bf79aba"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/flemzord/hive/releases/download/v#{version}/hive_#{version}_linux_arm64.tar.gz", using: PrivateRelease
-      sha256 "6dc7452ff5a3a5acfdffd0c9ce768b25f4e68a82b36e852317034ace681a681f"
+      url "https://github.com/flemzord/hive/releases/download/v#{version}/hive_#{version}_linux_arm64.tar.gz"
+      sha256 "92460a700bcc1f1fd9e150866840390a28926d88578e97ffb137172dff2a4d29"
     end
     on_intel do
-      url "https://github.com/flemzord/hive/releases/download/v#{version}/hive_#{version}_linux_amd64.tar.gz", using: PrivateRelease
-      sha256 "afc1e73ebb1949e07fd26727df8dd9ff9ba8ca3b2a2f3de0c85c33b7ecc3c436"
+      url "https://github.com/flemzord/hive/releases/download/v#{version}/hive_#{version}_linux_amd64.tar.gz"
+      sha256 "f68318c7b62b297a2b5ebe0e6be980078f99e9a4f804673027c14a96f919700f"
     end
   end
 
   def install
     bin.install "hive"
+    prefix.install "LICENSE", "THIRD-PARTY-NOTICES.txt", "Inter-LICENSE.txt"
   end
 
   test do
